@@ -1,0 +1,309 @@
+{
+  "dimension": {
+    "mobile": {
+      "avata": {
+        "sm": { "$value": 24, "$type": "dimension" },
+        "md": { "$value": 32, "$type": "dimension" },
+        "lg": { "$value": 40, "$type": "dimension" },
+        "xl": { "$value": 48, "$type": "dimension" },
+        "xxl": { "$value": 64, "$type": "dimension" },
+        "xxxl": { "$value": 80, "$type": "dimension" }
+      },
+      "ico": {
+        "xs": { "$value": 16, "$type": "dimension" },
+        "sm": { "$value": 20, "$type": "dimension" },
+        "md": { "$value": 24, "$type": "dimension" },
+        "md2": { "$value": 28, "$type": "dimension" },
+        "lg": { "$value": 32, "$type": "dimension" },
+        "xl": { "$value": 40, "$type": "dimension" },
+        "xxl": { "$value": 48, "$type": "dimension" },
+        "xxxl": { "$value": 64, "$type": "dimension" }
+      },
+      "button": {
+        "sm": { "$value": 32, "$type": "dimension" },
+        "md": { "$value": 40, "$type": "dimension" },
+        "lg": { "$value": 48, "$type": "dimension" }
+      },
+      "tag": {
+        "sm": { "$value": 24, "$type": "dimension" },
+        "md": { "$value": 32, "$type": "dimension" }
+      }
+    },
+    "tablet": {
+      "avata": {
+        "sm": { "$value": 32, "$type": "dimension" },
+        "md": { "$value": 40, "$type": "dimension" },
+        "lg": { "$value": 48, "$type": "dimension" },
+        "xl": { "$value": 56, "$type": "dimension" },
+        "xxl": { "$value": 72, "$type": "dimension" },
+        "xxxl": { "$value": 96, "$type": "dimension" }
+      },
+      "ico": {
+        "xs": { "$value": 20, "$type": "dimension" },
+        "sm": { "$value": 24, "$type": "dimension" },
+        "md": { "$value": 28, "$type": "dimension" },
+        "md2": { "$value": 32, "$type": "dimension" },
+        "lg": { "$value": 36, "$type": "dimension" },
+        "xl": { "$value": 48, "$type": "dimension" },
+        "xxl": { "$value": 56, "$type": "dimension" },
+        "xxxl": { "$value": 80, "$type": "dimension" }
+      },
+      "button": {
+        "sm": { "$value": 40, "$type": "dimension" },
+        "md": { "$value": 48, "$type": "dimension" },
+        "lg": { "$value": 56, "$type": "dimension" }
+      },
+      "tag": {
+        "sm": { "$value": 32, "$type": "dimension" },
+        "md": { "$value": 36, "$type": "dimension" }
+      }
+    },
+    "desktop": {
+      "avata": {
+        "sm": { "$value": 40, "$type": "dimension" },
+        "md": { "$value": 48, "$type": "dimension" },
+        "lg": { "$value": 56, "$type": "dimension" },
+        "xl": { "$value": 64, "$type": "dimension" },
+        "xxl": { "$value": 80, "$type": "dimension" },
+        "xxxl": { "$value": 128, "$type": "dimension" }
+      },
+      "ico": {
+        "xs": { "$value": 24, "$type": "dimension" },
+        "sm": { "$value": 28, "$type": "dimension" },
+        "md": { "$value": 32, "$type": "dimension" },
+        "md2": { "$value": 36, "$type": "dimension" },
+        "lg": { "$value": 40, "$type": "dimension" },
+        "xl": { "$value": 56, "$type": "dimension" },
+        "xxl": { "$value": 64, "$type": "dimension" },
+        "xxxl": { "$value": 96, "$type": "dimension" }
+      },
+      "button": {
+        "sm": { "$value": 40, "$type": "dimension" },
+        "md": { "$value": 48, "$type": "dimension" },
+        "lg": { "$value": 56, "$type": "dimension" }
+      },
+      "tag": {
+        "sm": { "$value": 32, "$type": "dimension" },
+        "md": { "$value": 36, "$type": "dimension" }
+      }
+    }
+  },
+  "radius": {
+    "mobile": {
+      "sm": { "$value": 4 },
+      "md": { "$value": 8 },
+      "lg": { "$value": 12 },
+      "xl": { "$value": 16 },
+      "xxl": { "$value": 24 },
+      "xxxl": { "$value": 32 },
+      "full": { "$value": 999 }
+    },
+    "tablet": {
+      "sm": { "$value": 4 },
+      "md": { "$value": 8 },
+      "lg": { "$value": 12 },
+      "xl": { "$value": 16 },
+      "xxl": { "$value": 24 },
+      "xxxl": { "$value": 32 },
+      "full": { "$value": 999 }
+    },
+    "desktop": {
+      "sm": { "$value": 4 },
+      "md": { "$value": 8 },
+      "lg": { "$value": 12 },
+      "xl": { "$value": 16 },
+      "xxl": { "$value": 24 },
+      "xxxl": { "$value": 32 },
+      "full": { "$value": 999 }
+    }
+  },
+  "spacing": {
+    "mobile": {
+      "page-padding": { "$value": 16 },
+      "space-section": { "$value": 32 },
+      "space-group": { "$value": 16 },
+      "space-component": { "$value": 4 },
+      "space-component-sm": { "$value": 8 },
+      "space-component-md": { "$value": 12 },
+      "space-component-lg": { "$value": 16 },
+      "space-component-xl": { "$value": 32 },
+      "padding-sm": { "$value": 8 },
+      "padding-md": { "$value": 12 },
+      "padding-lg": { "$value": 16 },
+      "padding-xl": { "$value": 24 },
+      "padding-2xl": { "$value": 32 }
+    },
+    "tablet": {
+      "page-padding": { "$value": 32 },
+      "space-section": { "$value": 32 },
+      "space-group": { "$value": 16 },
+      "space-component": { "$value": 8 },
+      "space-component-sm": { "$value": 16 },
+      "space-component-md": { "$value": 24 },
+      "space-component-lg": { "$value": 32 },
+      "space-component-xl": { "$value": 48 },
+      "padding-sm": { "$value": 8 },
+      "padding-md": { "$value": 12 },
+      "padding-lg": { "$value": 16 },
+      "padding-xl": { "$value": 24 },
+      "padding-2xl": { "$value": 32 }
+    },
+    "desktop": {
+      "page-padding": { "$value": 32 },
+      "space-section": { "$value": 32 },
+      "space-group": { "$value": 16 },
+      "space-component": { "$value": 8 },
+      "space-component-sm": { "$value": 16 },
+      "space-component-md": { "$value": 24 },
+      "space-component-lg": { "$value": 32 },
+      "space-component-xl": { "$value": 48 },
+      "padding-sm": { "$value": 8 },
+      "padding-md": { "$value": 12 },
+      "padding-lg": { "$value": 16 },
+      "padding-xl": { "$value": 24 },
+      "padding-2xl": { "$value": 32 }
+    }
+  },
+  "typography": {
+    "mobile": {
+      "font-size": {
+        "label-sm": { "$value": 12 },
+        "label-md": { "$value": 14 },
+        "body-sm": { "$value": 12 },
+        "body-md": { "$value": 14 },
+        "body-lg": { "$value": 16 },
+        "title-xs": { "$value": 16 },
+        "title-sm": { "$value": 18 },
+        "title-md": { "$value": 20 },
+        "title-lg": { "$value": 24 },
+        "title-lg2": { "$value": 28 },
+        "title-xl": { "$value": 32 },
+        "title-2xl": { "$value": 48 },
+        "title-3xl": { "$value": 60 }
+      },
+      "line-height": {
+        "lh-tag-sm": { "$value": 16 },
+        "lh-tag-md": { "$value": 20 },
+        "lh-body-sm": { "$value": 16 },
+        "lh-body-md": { "$value": 20 },
+        "lh-body-lg": { "$value": 24 },
+        "lh-title-xs": { "$value": 24 },
+        "lh-title-sm": { "$value": 24 },
+        "lh-title-md": { "$value": 28 },
+        "lh-title-lg": { "$value": 32 },
+        "lh-title-lg2": { "$value": 36 },
+        "lh-title-xl": { "$value": 40 },
+        "lh-title-2xl": { "$value": 64 },
+        "lh-title-3xl": { "$value": 72 }
+      },
+      "font-weight": {
+        "regular": { "$value": "400" },
+        "medium": { "$value": "500" },
+        "semibold": { "$value": "600" },
+        "bold": { "$value": "700" }
+      }
+    },
+    "tablet": {
+      "font-size": {
+        "label-sm": { "$value": 14 },
+        "label-md": { "$value": 16 },
+        "body-sm": { "$value": 14 },
+        "body-md": { "$value": 16 },
+        "body-lg": { "$value": 18 },
+        "title-xs": { "$value": 18 },
+        "title-sm": { "$value": 20 },
+        "title-md": { "$value": 24 },
+        "title-lg": { "$value": 28 },
+        "title-lg2": { "$value": 32 },
+        "title-xl": { "$value": 40 },
+        "title-2xl": { "$value": 48 },
+        "title-3xl": { "$value": 60 }
+      },
+      "line-height": {
+        "lh-tag-sm": { "$value": 20 },
+        "lh-tag-md": { "$value": 24 },
+        "lh-body-sm": { "$value": 20 },
+        "lh-body-md": { "$value": 24 },
+        "lh-body-lg": { "$value": 28 },
+        "lh-title-xs": { "$value": 28 },
+        "lh-title-sm": { "$value": 28 },
+        "lh-title-md": { "$value": 32 },
+        "lh-title-lg": { "$value": 36 },
+        "lh-title-lg2": { "$value": 40 },
+        "lh-title-xl": { "$value": 52 },
+        "lh-title-2xl": { "$value": 64 },
+        "lh-title-3xl": { "$value": 72 }
+      },
+      "font-weight": {
+        "regular": { "$value": "400" },
+        "medium": { "$value": "500" },
+        "semibold": { "$value": "600" },
+        "bold": { "$value": "700" }
+      }
+    },
+    "desktop": {
+      "font-size": {
+        "label-sm": { "$value": 14 },
+        "label-md": { "$value": 16 },
+        "body-sm": { "$value": 14 },
+        "body-md": { "$value": 16 },
+        "body-lg": { "$value": 18 },
+        "title-xs": { "$value": 20 },
+        "title-sm": { "$value": 24 },
+        "title-md": { "$value": 28 },
+        "title-lg": { "$value": 32 },
+        "title-lg2": { "$value": 36 },
+        "title-xl": { "$value": 48 },
+        "title-2xl": { "$value": 48 },
+        "title-3xl": { "$value": 60 }
+      },
+      "line-height": {
+        "lh-tag-sm": { "$value": 20 },
+        "lh-tag-md": { "$value": 24 },
+        "lh-body-sm": { "$value": 20 },
+        "lh-body-md": { "$value": 24 },
+        "lh-body-lg": { "$value": 28 },
+        "lh-title-xs": { "$value": 28 },
+        "lh-title-sm": { "$value": 32 },
+        "lh-title-md": { "$value": 36 },
+        "lh-title-lg": { "$value": 40 },
+        "lh-title-lg2": { "$value": 48 },
+        "lh-title-xl": { "$value": 60 },
+        "lh-title-2xl": { "$value": 64 },
+        "lh-title-3xl": { "$value": 72 }
+      },
+      "font-weight": {
+        "regular": { "$value": "400" },
+        "medium": { "$value": "500" },
+        "semibold": { "$value": "600" },
+        "bold": { "$value": "700" }
+      }
+    }
+  },
+  "color": {
+    "light": {
+      "primary": { "$value": "#2563EB" },
+      "secondary": { "$value": "#0EA5E9" },
+      "background": { "$value": "#FFFFFF" },
+      "surface": { "$value": "#F1F5F9" },
+      "text-primary": { "$value": "#0F172A" },
+      "text-secondary": { "$value": "#64748B" },
+      "text-disabled": { "$value": "#CBD5E1" },
+      "border": { "$value": "#E2E8F0" },
+      "danger": { "$value": "#DC2626" },
+      "success": { "$value": "#16A34A" }
+    },
+    "dark": {
+      "primary": { "$value": "#3B82F6" },
+      "secondary": { "$value": "#38BDF8" },
+      "background": { "$value": "#0F172A" },
+      "surface": { "$value": "#1E293B" },
+      "text-primary": { "$value": "#F8FAFC" },
+      "text-secondary": { "$value": "#94A3B8" },
+      "text-disabled": { "$value": "#475569" },
+      "border": { "$value": "#334155" },
+      "danger": { "$value": "#EF4444" },
+      "success": { "$value": "#22C55E" }
+    }
+  }
+}

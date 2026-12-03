@@ -1,0 +1,33 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "offlineBanner": "No internet connection",
+    "unexpectedErrorTitle": "Something went wrong",
+    "unexpectedErrorMessage": "An unexpected error occurred. Please try again.",
+    "errors": {
+      "network": "Network unavailable. Please check your connection.",
+      "timeout": "Request timed out. Please try again.",
+      "unauthorized": "Your session has expired.",
+      "server": "Server is busy. Please try again later.",
+      "unknown": "An unknown error occurred."
+    }
+  },
+  "session": {
+    "biometricPrompt": "Authenticate to unlock the app",
+    "lockedTitle": "App Locked",
+    "lockedMessage": "Please verify with biometrics to continue.",
+    "unlockButton": "Unlock",
+    "signOutButton": "Sign Out",
+    "retryConnectionTitle": "Unable to reach server",
+    "retryConnectionMessage": "Your session is preserved. Please retry once back online."
+  },
+  "placeholders": {
+    "authTitle": "Auth Stack",
+    "authSubtitle": "Mount your project Login / Register screens here.",
+    "mainTitle": "Main Stack",
+    "mainSubtitle": "Mount your authenticated screens here."
+  }
+}

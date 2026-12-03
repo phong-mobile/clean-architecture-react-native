@@ -1,4 +1,4 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+This is an Expo / React Native mobile application using **Pragmatic Clean Architecture** and **TypeScript (`strict: true`)**. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
 ## Expo has changed — do not trust your training data
 
@@ -10,32 +10,41 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+This project uses **Yarn** (`yarn.lock` present).
 
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
+npx expo install <package>  # ALWAYS use instead of yarn add — resolves SDK-compatible versions
+make check                  # yarn typecheck + yarn lint + yarn test
+make gen                    # regenerate Figma tokens from design-tokens/
+make feature name=<name>    # scaffold a Clean Architecture feature under src/features/<name>
+make run-ios                # build & launch iOS Development Build
+make run-android            # build & launch Android Development Build
 npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+Always run `make check` (`yarn typecheck && yarn lint && yarn test`) before declaring any task done.
 
-## Navigation & Routing
+## Architecture & Navigation
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- **Navigation:** Uses **React Navigation** (`@react-navigation/native`, `@react-navigation/native-stack`, `@react-navigation/bottom-tabs`) in `src/navigation/` (`index.ts`, `RootNavigator.tsx`, `config/{routes,types,linking,navigationRef}.ts`, `navigators/{AuthNavigator,MainNavigator}.tsx`, `screens/`). Do **not** introduce Expo Router unless explicitly migrating navigation.
+- **App Entry:** `src/app/` holds app-shell wiring (`App.tsx`, `AppProviders.tsx`, `useAppBootstrap.ts`, `useAutoLockOnResume.ts`).
+- **Clean Architecture Boundaries (enforced by `eslint.config.js`):**
+  - `src/features/<name>/domain/` & `src/shared/domain/` are pure TypeScript (no React, React Native, Redux, Tamagui, Axios).
+  - `src/features/<name>/presentation/` calls Domain UseCases — never `httpClient`, `../data/*`, or `tokenStorage` directly.
+  - Cross-feature imports must go through `src/features/<name>/index.ts` (never deep internal paths).
+- **State & Storage:** Redux Toolkit + `redux-persist` (MMKV persists `settings` only). Auth tokens live exclusively in `tokenStorage` (`expo-secure-store`). Never clear tokens on network errors.
+- **Design System & i18n:**
+  - Tamagui primitives live inside `src/shared/ui/`; feature screens compose `@/shared/ui` + `StyleSheet` + `useFigma()` / `useAppStyle().copyWith(...)` + `AppColors`.
+  - i18n is Zero-codegen TypeScript derived from `src/core/i18n/locales/vi.json` & `en.json` (compile-time parity enforced). Use `<AppText tx="..." />`, `<AppButton tx="..." />`, `useL10n()`, or `appL10n`.
+- **Agent Skills:** See `.agents/README.md` (`rn-code-review`, `rn-asset-optimization`).
 
 ## Building with EAS
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
+Use EAS to build, sign, and submit the app in the cloud (`npx eas-cli@latest build|submit|update`) — see `eas.json`.
 Docs: https://docs.expo.dev/eas/index.md
 
 ## Rules
 
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+- `ios/` and `android/` are generated (Continuous Native Generation) and gitignored. Never create or edit them by hand — configure native behavior in `app.config.ts`, `plugins/`, and `modules/`.
+- Because native modules like `react-native-mmkv` are installed, run via a Development Build (`make run-ios` / `make run-android` or `eas build --profile development`), not Expo Go.
+- Prefer recommended Expo modules over third-party libraries.

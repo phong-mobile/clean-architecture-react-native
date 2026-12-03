@@ -1,0 +1,41 @@
+{
+  "Avata": {
+    "sm": { "$type": "number", "$value": 40, "$extensions": { "com.figma.variableId": "VariableID:2646:119", "com.figma.scopes": ["ALL_SCOPES"], "com.figma.aliasData": { "targetVariableId": "VariableID:04885c9e39938441d602e6f43be0e5d6c7da6976/-1:-1", "targetVariableName": "s40", "targetVariableSetId": "VariableCollectionId:4648d5f99fcd45d529cc1b1a8a04df2279e93fe4/-1:-1", "targetVariableSetName": "System" } } },
+    "md": { "$type": "number", "$value": 48, "$extensions": { "com.figma.variableId": "VariableID:2646:117" } },
+    "lg": { "$type": "number", "$value": 56, "$extensions": { "com.figma.variableId": "VariableID:2646:116" } },
+    "xl": { "$type": "number", "$value": 64, "$extensions": { "com.figma.variableId": "VariableID:2646:118" } },
+    "xxl": { "$type": "number", "$value": 80, "$extensions": { "com.figma.variableId": "VariableID:2646:115" } },
+    "xxxl": { "$type": "number", "$value": 128, "$extensions": { "com.figma.variableId": "VariableID:2647:50" } }
+  },
+  "Ico": {
+    "xs": { "$type": "number", "$value": 24 },
+    "sm": { "$type": "number", "$value": 28 },
+    "md": { "$type": "number", "$value": 32 },
+    "md2": { "$type": "number", "$value": 36 },
+    "lg": { "$type": "number", "$value": 40 },
+    "xl": { "$type": "number", "$value": 56 },
+    "xxl": { "$type": "number", "$value": 64 },
+    "xxxl": { "$type": "number", "$value": 96 }
+  },
+  "Image": {
+    "xs": { "$type": "number", "$value": 80 },
+    "sm": { "$type": "number", "$value": 128 },
+    "md": { "$type": "number", "$value": 160 },
+    "lg": { "$type": "number", "$value": 192 },
+    "xl": { "$type": "number", "$value": 320 },
+    "xxl": { "$type": "number", "$value": 640 },
+    "xxxl": { "$type": "number", "$value": 960 }
+  },
+  "Button": {
+    "sm": { "$type": "number", "$value": 40 },
+    "md": { "$type": "number", "$value": 48 },
+    "lg": { "$type": "number", "$value": 56 }
+  },
+  "Tag": {
+    "sm": { "$type": "number", "$value": 32 },
+    "md": { "$type": "number", "$value": 36 }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Desktop"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "common": {
+    "loading": "Đang tải...",
+    "retry": "Thử lại",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "offlineBanner": "Không có kết nối Internet",
+    "unexpectedErrorTitle": "Đã có lỗi xảy ra",
+    "unexpectedErrorMessage": "Ứng dụng gặp sự cố ngoài ý muốn. Vui lòng thử lại.",
+    "errors": {
+      "network": "Không có kết nối mạng, vui lòng kiểm tra lại.",
+      "timeout": "Kết nối quá hạn, vui lòng thử lại.",
+      "unauthorized": "Phiên làm việc đã hết hạn.",
+      "server": "Hệ thống đang bận, vui lòng thử lại sau.",
+      "unknown": "Có lỗi không xác định xảy ra."
+    }
+  },
+  "session": {
+    "biometricPrompt": "Xác thực để mở ứng dụng",
+    "lockedTitle": "Ứng dụng đang bị khóa",
+    "lockedMessage": "Vui lòng xác thực sinh trắc học để tiếp tục.",
+    "unlockButton": "Mở khóa",
+    "signOutButton": "Đăng xuất",
+    "retryConnectionTitle": "Không thể kết nối máy chủ",
+    "retryConnectionMessage": "Phiên đăng nhập của bạn vẫn được giữ an toàn. Hãy thử lại khi có mạng."
+  },
+  "placeholders": {
+    "authTitle": "Auth Stack",
+    "authSubtitle": "Gắn màn hình Login / Register của dự án tại đây.",
+    "mainTitle": "Main Stack",
+    "mainSubtitle": "Gắn các màn hình chính sau khi đăng nhập tại đây."
+  }
+}

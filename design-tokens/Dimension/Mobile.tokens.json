@@ -1,0 +1,41 @@
+{
+  "Avata": {
+    "sm": { "$type": "number", "$value": 24, "$extensions": { "com.figma.variableId": "VariableID:2646:119" } },
+    "md": { "$type": "number", "$value": 32, "$extensions": { "com.figma.variableId": "VariableID:2646:117" } },
+    "lg": { "$type": "number", "$value": 40, "$extensions": { "com.figma.variableId": "VariableID:2646:116" } },
+    "xl": { "$type": "number", "$value": 48, "$extensions": { "com.figma.variableId": "VariableID:2646:118" } },
+    "xxl": { "$type": "number", "$value": 64, "$extensions": { "com.figma.variableId": "VariableID:2646:115" } },
+    "xxxl": { "$type": "number", "$value": 80, "$extensions": { "com.figma.variableId": "VariableID:2647:50" } }
+  },
+  "Ico": {
+    "xs": { "$type": "number", "$value": 16 },
+    "sm": { "$type": "number", "$value": 20 },
+    "md": { "$type": "number", "$value": 24 },
+    "md2": { "$type": "number", "$value": 28 },
+    "lg": { "$type": "number", "$value": 32 },
+    "xl": { "$type": "number", "$value": 40 },
+    "xxl": { "$type": "number", "$value": 48 },
+    "xxxl": { "$type": "number", "$value": 64 }
+  },
+  "Image": {
+    "xs": { "$type": "number", "$value": 64 },
+    "sm": { "$type": "number", "$value": 96 },
+    "md": { "$type": "number", "$value": 128 },
+    "lg": { "$type": "number", "$value": 160 },
+    "xl": { "$type": "number", "$value": 256 },
+    "xxl": { "$type": "number", "$value": 512 },
+    "xxxl": { "$type": "number", "$value": 768 }
+  },
+  "Button": {
+    "sm": { "$type": "number", "$value": 32 },
+    "md": { "$type": "number", "$value": 40 },
+    "lg": { "$type": "number", "$value": 48 }
+  },
+  "Tag": {
+    "sm": { "$type": "number", "$value": 24 },
+    "md": { "$type": "number", "$value": 32 }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Mobile"
+  }
+}
