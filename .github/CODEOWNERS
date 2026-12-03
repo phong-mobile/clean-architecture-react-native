@@ -1,0 +1,3 @@
+# Code Owners cho nhánh bảo vệ (khớp với require_code_owner_review của mobile-cicd-admin)
+# Cập nhật lại team/username nếu dự án không thuộc Organization phong-mobile
+* @phong-mobile/mobile-tech-leads

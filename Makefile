@@ -1,4 +1,4 @@
-.PHONY: help setup install env gen gen-tokens feature check typecheck lint format test prebuild run-ios run-android ios android start clean
+.PHONY: help setup install env gen gen-tokens feature check typecheck lint format test prebuild run-ios run-android ios android start clean release-tag
 
 help:
 	@echo "Available commands:"
@@ -15,6 +15,7 @@ help:
 	@echo "  make ios                   Start Metro & open iOS (when native build is already installed)"
 	@echo "  make android               Start Metro & open Android (when native build is already installed)"
 	@echo "  make start                 Start Expo Metro server"
+	@echo "  make release-tag v=1.0.0   Create & push SemVer tag (v*.*.*) to trigger Production Release CI/CD"
 	@echo "  make clean                 Remove generated caches (.expo, ios, android)"
 
 setup: install env gen check
@@ -69,3 +70,17 @@ start:
 
 clean:
 	rm -rf .expo ios android
+
+release-tag:
+	@if [ -z "$(v)" ]; then \
+		echo "❌ Vui lòng truyền version (VD: make release-tag v=1.0.0 m='Phát hành v1.0.0')"; \
+		exit 1; \
+	fi
+	@TAG="v$(patsubst v%,%,$(v))"; \
+	CURRENT_BRANCH=$$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "main"); \
+	if [ "$$CURRENT_BRANCH" != "main" ]; then \
+		echo "⚠️ Cảnh báo: Bạn đang ở nhánh '$$CURRENT_BRANCH'. Khuyến nghị tạo tag Production từ nhánh 'main'!"; \
+	fi; \
+	git tag -a "$$TAG" -m "$(or $(m),Release $$TAG)"; \
+	git push origin "$$TAG"; \
+	echo "✅ Đã đẩy tag $$TAG — Production Release Pipeline sẽ tự động kích hoạt."

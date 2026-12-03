@@ -48,6 +48,7 @@ make run-android
 | **`make check`** | Chạy `yarn typecheck` + `yarn lint` + `yarn test` |
 | **`make prebuild`** | Sinh lại thư mục native `ios/` và `android/` từ `app.config.ts` |
 | **`make ios` / `make android`** | Mở nhanh Metro (khi bản native dev build đã cài sẵn trên máy ảo) |
+| **`make release-tag v=1.0.0`** | Tạo & push tag SemVer (`v*.*.*`) kích hoạt Production Release CI/CD |
 | **`make clean`** | Xóa `.expo`, `ios/`, `android/` để build sạch lại |
 
 ---
@@ -56,7 +57,9 @@ make run-android
 
 ```text
 ├── .agents/                      # AI Agent skills cho RN (rn-code-review, rn-asset-optimization)
-├── .github/workflows/ci.yml      # CI tự chạy yarn install -> make gen -> make check
+├── .github/
+│   ├── CODEOWNERS                # Code Owners cho nhánh bảo vệ main
+│   └── workflows/ci.yml          # Gọi Centralized CI/CD từ phong-mobile/mobile-cicd-admin
 ├── eas.json                      # Profile Expo EAS Build (development / staging / production)
 ├── Makefile                      # Toàn bộ lệnh thao tác 1 dòng
 ├── app.config.ts                 # Cấu hình Expo động theo môi trường
@@ -125,11 +128,12 @@ make run-android
 
 ## 6. Checklist 5 phút khi nhân bản cho Dự án mới
 
-1. Tạo repo mới từ GitHub Template (**Use this template**).
-2. Cập nhật `name`, `slug`, `ios.bundleIdentifier`, `android.package` trong `app.config.ts`.
-3. Chạy `make setup` rồi điền `EXPO_PUBLIC_API_URL` trong `.env`.
-4. Thả file Figma JSON của dự án vào `design-tokens/` và chạy `make gen`.
-5. Đăng ký hàm refresh token (`registerRefreshTokenHandler`) và verify session (`registerSessionVerifier`) trong `src/app/useAppBootstrap.ts`.
-6. Chạy `make feature name=<tên-tính-năng>` để bắt đầu code nghiệp vụ và `make run-ios` để chạy app!
+1. Tạo repo mới từ GitHub Template (**Use this template**) trong Organization `phong-mobile`.
+2. Cập nhật `name`, `slug`, `ios.bundleIdentifier`, `android.package` trong `app.config.ts` **và** cập nhật `app_name`, `bundle_id` trong `.github/workflows/ci.yml`.
+3. Chạy `./setup-github-rules.sh` (từ repo `mobile-cicd-admin`) và bật **Settings → Actions → General → Workflow permissions: Read and write permissions** cho repo mới.
+4. Chạy `make setup` rồi điền `EXPO_PUBLIC_API_URL` trong `.env`.
+5. Thả file Figma JSON của dự án vào `design-tokens/` và chạy `make gen`.
+6. Đăng ký hàm refresh token (`registerRefreshTokenHandler`) và verify session (`registerSessionVerifier`) trong `src/app/useAppBootstrap.ts`.
+7. Chạy `make feature name=<tên-tính-năng>` để bắt đầu code nghiệp vụ và `make run-ios` để chạy app! Khi phát hành Store, chạy `make release-tag v=1.0.0 m="Phát hành bản 1.0.0"`.
 
 > **Gợi ý mở rộng khi lên Production:** Template giữ dependency tối giản; tùy nhu cầu sản phẩm có thể cài thêm `expo-image` (bọc trong `src/shared/ui/AppImage.tsx` để cache ảnh disk/blurhash tốt hơn), `react-native-reanimated` (cho animation 60/120fps & shimmer), hoặc `react-native-svg` (cho icon SVG thuần vector) bằng `npx expo install <pkg>`.
