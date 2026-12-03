@@ -30,4 +30,5 @@ jobs:
       node_version: "24"
       pre_check_command: "yarn gen:tokens"
       strict_checks: true
+      audit_level: "high"
     secrets: inherit
