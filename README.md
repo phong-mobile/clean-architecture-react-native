@@ -24,11 +24,11 @@ make run-android
 | :--- | :--- |
 | **Nền tảng** | Expo (CNG / Prebuild) + TypeScript (`strict: true`) + Path alias `@/*` |
 | **Kiến trúc** | Pragmatic Clean Architecture (Feature-first: `data/` – `domain/` – `presentation/`) + ESLint chặn import ngược |
-| **State Management** | Redux Toolkit (`createSlice`, `createAsyncThunk`) + `redux-persist` (MMKV, chỉ lưu `settings`, **không** lưu token) |
+| **State & Cache** | **TanStack Query** (Server State: SWR, MMKV offline cache, smart retry backoff+jitter, auto-refetch theo NetInfo/AppState) + **Redux Toolkit** (Client State: `session`, `settings` — chỉ persist `settings`, **không** lưu token) |
 | **Auto-Auth & Navigation** | React Navigation (`RootNavigator` rẽ nhánh theo `SessionStatus`), giữ SplashScreen chống nháy Login, Biometric Auto-Lock, Deep Linking |
-| **Networking** | Axios + Interceptors (tự gắn token, 401 Refresh Token Queue, chuẩn hóa `AppError`, không circular dependency với Redux) |
+| **Networking** | **Song song** Axios (`httpClient` — REST API thường ngày, 401 refresh queue) + **`react-native-nitro-fetch`** (`nitroClient` — Cronet/URLSession HTTP/3, prefetch, streaming) dùng chung token & 401 refresh lock |
 | **Storage** | `react-native-mmkv` (settings/cache) + `expo-secure-store` (Keychain/Keystore cho token) |
-| **Design System** | Figma Variables JSON (`design-tokens/`) → `make gen-tokens` → `figmaTokens.gen.ts` → `tokens.ts` + Tamagui + `useFigma()` + `useAppStyle()` (nối chuỗi kiểu Flutter) + 21 shared components |
+| **Design System** | Figma Variables JSON (`design-tokens/`) → `make gen-tokens` → `figmaTokens.gen.ts` → `tokens.ts` + **Tamagui** (custom brand UI) + **`@expo/ui`** (SwiftUI / Jetpack Compose native controls) cùng đọc 1 nguồn tokens qua `useFigma()`, `useExpoUITheme()`, `useAppStyle()` + 27 shared components |
 | **Localization (i18n)** | `i18next` + `react-i18next` (`vi`/`en`) + **Zero-codegen TypeScript** (`LocaleKeys`, `tx`, `useL10n()` tự suy ra từ `vi.json` & tự bắt lệch key với `en.json` khi `tsc`) |
 | **Native Modules** | `modules/` (Expo Modules Swift/Kotlin), `plugins/` (Config Plugins), lớp bọc TS tại `src/core/native/` |
 | **CI/CD & Testing** | GitHub Actions (`.github/workflows/ci.yml`), `eas.json`, Jest + mock sẵn native modules |
@@ -64,23 +64,25 @@ make run-android
 ├── Makefile                      # Toàn bộ lệnh thao tác 1 dòng
 ├── app.config.ts                 # Cấu hình Expo động theo môi trường
 ├── design-tokens/                # Thả file JSON export từ Figma Variables vào đây
+├── docs/PROJECT_GUIDE.md         # Bản đồ chi tiết toàn bộ thư viện, file & model trong dự án
 ├── scripts/                      # gen-figma-tokens.mjs, gen-feature.mjs
 ├── modules/                      # Code Swift (iOS) / Kotlin (Android) tự viết (Expo Modules)
 ├── plugins/                      # Expo Config Plugins
 └── src/
     ├── app/                      # App.tsx, AppProviders, useAppBootstrap, useAutoLockOnResume
+    ├── types/                    # Toàn bộ enum, interface & type tập trung (env, i18n, store, network, native, navigation, theme, ui)
     ├── core/
     │   ├── config/env.ts         # Validate .env bằng Zod + enum AppEnv
     │   ├── i18n/                 # i18n.ts, localeKeys.ts (Zero-codegen TS), locales/vi.json & en.json
     │   ├── monitoring/           # Vỏ chờ sẵn logger.ts & analytics.ts
     │   ├── native/               # biometric.ts, permissions.ts, device.ts
-    │   ├── network/              # httpClient.ts (401 queue), apiError.ts, useNetworkStatus.ts
+    │   ├── network/              # httpClient.ts (Axios), nitroClient.ts (Nitro Fetch), queryClient.ts (TanStack Query), apiError.ts, useNetworkStatus.ts
     │   └── storage/              # appStorage.ts (MMKV), tokenStorage.ts (SecureStore)
     ├── store/                    # store.ts, settingsSlice.ts (ThemeMode), sessionSlice.ts (SessionStatus), hooks.ts
     ├── navigation/               # RootNavigator, config/{routes,types,linking,navigationRef}, navigators/, screens/
     ├── shared/                   # Dùng chung ≥ 2 features (xem src/shared/README.md)
-    │   ├── theme/                # generated/figmaTokens.gen.ts -> tokens.ts -> tamagui.config.ts, useFigma, useAppStyle
-    │   ├── ui/                   # 21 component dùng chung (ScreenWrapper, AppHeader, AppButton, AppInput, ...)
+    │   ├── theme/                # generated/figmaTokens.gen.ts -> tokens.ts -> tamagui.config.ts, useFigma, useExpoUITheme, useAppStyle
+    │   ├── ui/                   # 27 component dùng chung (Tamagui brand UI + @expo/ui native controls đồng bộ Figma)
     │   ├── hooks/                # useDebounce, useKeyboard
     │   ├── animations/           # Animation hooks / wrapper dùng chung
     │   ├── assets/               # Ảnh, icon, Lottie, font dùng chung toàn app
@@ -98,15 +100,15 @@ make run-android
    - `presentation/` chỉ gọi `domain/` (UseCase) và `@/shared/ui`, `@/core/i18n`; **không** gọi thẳng `httpClient`, `data/`, `tokenStorage`.
 2. **i18n gọn & type-safe + Typography nối chuỗi kiểu Flutter (`useAppStyle` + `.copyWith`):**
    ```tsx
-   import { useL10n } from '@/core/i18n';
+   import { LocaleKeys, useL10n } from '@/core/i18n';
    import { AppColors, useAppStyle } from '@/shared/theme';
    import { AppText } from '@/shared/ui';
 
    const style = useAppStyle();
    const l10n = useL10n();
 
-   // Cách 1: truyền thẳng prop `tx` (autocomplete từ LocaleKey, không cần gọi hook i18n)
-   <AppText tx="session.lockedTitle" style={style.headlineSmall.bold} />
+   // Cách 1: truyền trực tiếp `LocaleKeys.*` (Branded type — cấm truyền string cứng)
+   <AppText tx={LocaleKeys.session.lockedTitle} style={style.headlineSmall.bold} />
 
    // Cách 2: nối chuỗi + copyWith y hệt Flutter
    <AppText

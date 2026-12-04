@@ -2,14 +2,9 @@ import React, { useState } from 'react';
 import { Image } from 'react-native';
 import { Text, YStack } from 'tamagui';
 import { useFigma } from '@/shared/theme/useFigma';
+import { AvatarSize } from '@/types/ui.types';
 
-export enum AvatarSize {
-  Sm = 'sm',
-  Md = 'md',
-  Lg = 'lg',
-  Xl = 'xl',
-  Xxl = 'xxl',
-}
+export { AvatarSize };
 
 export interface AppAvatarProps {
   uri?: string | null;

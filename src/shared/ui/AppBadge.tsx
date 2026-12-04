@@ -1,12 +1,8 @@
 import React from 'react';
 import { Text, XStack } from 'tamagui';
+import { BadgeTone } from '@/types/ui.types';
 
-export enum BadgeTone {
-  Primary = 'primary',
-  Success = 'success',
-  Danger = 'danger',
-  Neutral = 'neutral',
-}
+export { BadgeTone };
 
 export interface AppBadgeProps {
   label: string;

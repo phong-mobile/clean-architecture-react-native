@@ -1,14 +1,9 @@
 import { isAxiosError } from 'axios';
-import { LocaleKeys, type LocaleKey } from '@/core/i18n';
+import { LocaleKeys } from '@/core/i18n';
+import type { LocaleKey } from '@/types/i18n.types';
+import { AppErrorCode, type AppErrorParams } from '@/types/network.types';
 
-export enum AppErrorCode {
-  NetworkUnavailable = 'NETWORK_UNAVAILABLE',
-  Timeout = 'TIMEOUT',
-  Unauthorized = 'UNAUTHORIZED',
-  ServerError = 'SERVER_ERROR',
-  BadRequest = 'BAD_REQUEST',
-  Unknown = 'UNKNOWN',
-}
+export { AppErrorCode, type AppErrorParams };
 
 export class AppError extends Error {
   readonly code: AppErrorCode;
@@ -16,13 +11,7 @@ export class AppError extends Error {
   readonly i18nKey: LocaleKey;
   readonly cause?: unknown;
 
-  constructor(params: {
-    code: AppErrorCode;
-    i18nKey: LocaleKey;
-    status?: number;
-    message?: string;
-    cause?: unknown;
-  }) {
+  constructor(params: AppErrorParams) {
     super(params.message ?? params.code);
     this.name = 'AppError';
     this.code = params.code;

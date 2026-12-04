@@ -7,14 +7,9 @@ import {
 } from 'react-native';
 import { useAppTranslation, type LocaleKey, type TranslateParams } from '@/core/i18n';
 import { useAppStyle, type AppStyleSet, type ChainableTextStyle } from '@/shared/theme';
+import { AppTextVariant } from '@/types/ui.types';
 
-export enum AppTextVariant {
-  H1 = 'h1',
-  H2 = 'h2',
-  Body = 'body',
-  Caption = 'caption',
-  Error = 'error',
-}
+export { AppTextVariant };
 
 export interface AppTextProps extends Omit<RNTextProps, 'style' | 'children'> {
   variant?: AppTextVariant;

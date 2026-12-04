@@ -52,7 +52,7 @@ describe('sessionSlice auto-auth bootstrap', () => {
     expect(store.getState().session.status).toBe(SessionStatus.Locked);
   });
 
-  it('preserves tokens and sets network_error when verifier fails due to network', async () => {
+  it('enters authenticated immediately in offline-first mode when verifier fails due to network', async () => {
     await tokenStorage.setTokens({ accessToken: 'valid-token', refreshToken: 'valid-refresh' });
     registerSessionVerifier(async () => {
       throw new AppError({
@@ -65,12 +65,12 @@ describe('sessionSlice auto-auth bootstrap', () => {
     await store.dispatch(
       restoreSessionThunk({ requireBiometric: false, biometricPrompt: 'Unlock' }),
     );
-    expect(store.getState().session.status).toBe(SessionStatus.NetworkError);
+    expect(store.getState().session.status).toBe(SessionStatus.Authenticated);
     expect(await tokenStorage.getAccessToken()).toBe('valid-token');
   });
 
-  it('clears tokens and sets unauthenticated when verifier rejects with UNAUTHORIZED', async () => {
-    await tokenStorage.setTokens({ accessToken: 'expired-token', refreshToken: 'expired-refresh' });
+  it('revokes session in background during offline-first mode if server returns UNAUTHORIZED', async () => {
+    await tokenStorage.setTokens({ accessToken: 'revoked-token', refreshToken: 'revoked-refresh' });
     registerSessionVerifier(async () => {
       throw new AppError({
         code: AppErrorCode.Unauthorized,
@@ -83,11 +83,57 @@ describe('sessionSlice auto-auth bootstrap', () => {
     await store.dispatch(
       restoreSessionThunk({ requireBiometric: false, biometricPrompt: 'Unlock' }),
     );
+    // Flush background verifier rejection + clearSessionThunk microtasks
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
     expect(store.getState().session.status).toBe(SessionStatus.Unauthenticated);
     expect(await tokenStorage.getAccessToken()).toBeNull();
   });
 
-  it('keeps current gate status and toggles isRestoring during retry (no blank screen flash)', async () => {
+  it('preserves tokens and sets network_error in strict mode when verifier fails due to network', async () => {
+    await tokenStorage.setTokens({ accessToken: 'valid-token', refreshToken: 'valid-refresh' });
+    registerSessionVerifier(async () => {
+      throw new AppError({
+        code: AppErrorCode.NetworkUnavailable,
+        i18nKey: LocaleKeys.common.errors.network,
+      });
+    });
+
+    const store = createTestStore();
+    await store.dispatch(
+      restoreSessionThunk({
+        requireBiometric: false,
+        biometricPrompt: 'Unlock',
+        allowOfflineAccess: false,
+      }),
+    );
+    expect(store.getState().session.status).toBe(SessionStatus.NetworkError);
+    expect(await tokenStorage.getAccessToken()).toBe('valid-token');
+  });
+
+  it('clears tokens and sets unauthenticated in strict mode when verifier rejects with UNAUTHORIZED', async () => {
+    await tokenStorage.setTokens({ accessToken: 'expired-token', refreshToken: 'expired-refresh' });
+    registerSessionVerifier(async () => {
+      throw new AppError({
+        code: AppErrorCode.Unauthorized,
+        status: 401,
+        i18nKey: LocaleKeys.common.errors.unauthorized,
+      });
+    });
+
+    const store = createTestStore();
+    await store.dispatch(
+      restoreSessionThunk({
+        requireBiometric: false,
+        biometricPrompt: 'Unlock',
+        allowOfflineAccess: false,
+      }),
+    );
+    expect(store.getState().session.status).toBe(SessionStatus.Unauthenticated);
+    expect(await tokenStorage.getAccessToken()).toBeNull();
+  });
+
+  it('keeps current gate status and toggles isRestoring during strict retry (no blank screen flash)', async () => {
     await tokenStorage.setTokens({ accessToken: 'valid-token' });
     let resolveVerifier!: () => void;
     const verifierPromise = new Promise<void>((resolve) => {
@@ -101,7 +147,11 @@ describe('sessionSlice auto-auth bootstrap', () => {
     expect(store.getState().session.status).toBe(SessionStatus.NetworkError);
 
     const promise = store.dispatch(
-      restoreSessionThunk({ requireBiometric: false, biometricPrompt: 'Unlock' }),
+      restoreSessionThunk({
+        requireBiometric: false,
+        biometricPrompt: 'Unlock',
+        allowOfflineAccess: false,
+      }),
     );
     expect(store.getState().session.status).toBe(SessionStatus.NetworkError);
     expect(store.getState().session.isRestoring).toBe(true);

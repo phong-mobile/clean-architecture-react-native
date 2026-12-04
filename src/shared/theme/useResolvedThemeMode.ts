@@ -1,8 +1,9 @@
 import { useColorScheme, type ColorSchemeName } from 'react-native';
 import { useAppSelector } from '@/store/hooks';
-import { ThemeMode } from '@/store/settingsSlice';
+import { ThemeMode } from '@/types/store.types';
+import type { ResolvedThemeMode } from '@/types/theme.types';
 
-export type ResolvedThemeMode = 'light' | 'dark';
+export type { ResolvedThemeMode };
 
 export function resolveThemeMode(
   themeMode: ThemeMode,

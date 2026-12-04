@@ -1,5 +1,5 @@
 import React from 'react';
-import { useL10n } from '@/core/i18n';
+import { LocaleKeys, useL10n } from '@/core/i18n';
 import { useAppStyle } from '@/shared/theme';
 import { AppButton, AppButtonVariant } from '@/shared/ui/AppButton';
 import { AppText } from '@/shared/ui/AppText';
@@ -15,15 +15,19 @@ export function BiometricLockScreen() {
 
   return (
     <ScreenWrapper centered>
-      <AppText tx="session.lockedTitle" style={style.headlineSmall.bold} align="center" />
       <AppText
-        tx="session.lockedMessage"
+        tx={LocaleKeys.session.lockedTitle}
+        style={style.headlineSmall.bold}
+        align="center"
+      />
+      <AppText
+        tx={LocaleKeys.session.lockedMessage}
         style={style.bodyMedium.regular.textSecondary}
         align="center"
       />
       <AppButton
         variant={AppButtonVariant.Primary}
-        tx="session.unlockButton"
+        tx={LocaleKeys.session.unlockButton}
         loading={isRestoring}
         onPress={() =>
           dispatch(
@@ -36,7 +40,7 @@ export function BiometricLockScreen() {
       />
       <AppButton
         variant={AppButtonVariant.Outline}
-        tx="session.signOutButton"
+        tx={LocaleKeys.session.signOutButton}
         disabled={isRestoring}
         onPress={() => dispatch(clearSessionThunk())}
       />

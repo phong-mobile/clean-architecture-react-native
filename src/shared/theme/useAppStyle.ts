@@ -1,38 +1,14 @@
 import type { TextStyle } from 'react-native';
 import { useWindowDimensions } from 'react-native';
+import type { ChainableTextStyle, ResponsiveMode } from '@/types/theme.types';
 import { FigmaColor, FigmaTypography } from './generated/figmaTokens.gen';
-import { resolveResponsiveMode, type ResponsiveMode } from './responsive';
+import { resolveResponsiveMode } from './responsive';
 import { useResolvedThemeMode } from './useResolvedThemeMode';
+
+export type { ChainableTextStyle };
 
 type ThemePalette = (typeof FigmaColor)['light'] | (typeof FigmaColor)['dark'];
 type TypographyMode = (typeof FigmaTypography)[ResponsiveMode];
-
-export interface ChainableTextStyle extends TextStyle {
-  /** Flutter-like immutable override: `style.bodyMedium.regular.copyWith({ color: AppColors.primary })` */
-  copyWith(overrides: TextStyle): ChainableTextStyle;
-
-  // FontWeight extensions (Flutter-style)
-  readonly bold: ChainableTextStyle;
-  readonly semiBold: ChainableTextStyle;
-  readonly medium: ChainableTextStyle;
-  readonly regular: ChainableTextStyle;
-  readonly light: ChainableTextStyle;
-
-  // Color extensions (fixed Light/Dark + theme-aware semantic)
-  readonly primary: ChainableTextStyle;
-  readonly secondary: ChainableTextStyle;
-  readonly danger: ChainableTextStyle;
-  readonly success: ChainableTextStyle;
-  readonly textLightPrimary: ChainableTextStyle;
-  readonly textLightSecondary: ChainableTextStyle;
-  readonly textLightDisabled: ChainableTextStyle;
-  readonly textDarkPrimary: ChainableTextStyle;
-  readonly textDarkSecondary: ChainableTextStyle;
-  readonly textDarkDisabled: ChainableTextStyle;
-  readonly textPrimary: ChainableTextStyle;
-  readonly textSecondary: ChainableTextStyle;
-  readonly textDisabled: ChainableTextStyle;
-}
 
 function buildStyleSet(typo: TypographyMode, colors: ThemePalette) {
   const proto: Omit<ChainableTextStyle, keyof TextStyle> = {
@@ -170,7 +146,7 @@ export function getAppStyle(
  * Flutter-like fluent typography hook derived from generated Figma tokens.
  *
  * Examples:
- * - `<AppText tx="session.lockedTitle" style={style.headlineSmall.bold} />`
+ * - `<AppText tx={LocaleKeys.session.lockedTitle} style={style.headlineSmall.bold} />`
  * - `<AppText style={style.bodyMedium.regular.copyWith({ color: isSelected ? AppColors.primary : AppColors.black })}>...</AppText>`
  */
 export function useAppStyle(): AppStyleSet {

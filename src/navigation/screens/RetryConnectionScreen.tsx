@@ -1,5 +1,5 @@
 import React from 'react';
-import { useL10n } from '@/core/i18n';
+import { LocaleKeys, useL10n } from '@/core/i18n';
 import { useAppStyle } from '@/shared/theme';
 import { AppButton, AppButtonVariant } from '@/shared/ui/AppButton';
 import { AppText } from '@/shared/ui/AppText';
@@ -16,21 +16,26 @@ export function RetryConnectionScreen() {
 
   return (
     <ScreenWrapper centered>
-      <AppText tx="session.retryConnectionTitle" style={style.headlineSmall.bold} align="center" />
       <AppText
-        tx="session.retryConnectionMessage"
+        tx={LocaleKeys.session.retryConnectionTitle}
+        style={style.headlineSmall.bold}
+        align="center"
+      />
+      <AppText
+        tx={LocaleKeys.session.retryConnectionMessage}
         style={style.bodyMedium.regular.textSecondary}
         align="center"
       />
       <AppButton
         variant={AppButtonVariant.Primary}
-        tx="common.retry"
+        tx={LocaleKeys.common.retry}
         loading={isRestoring}
         onPress={() =>
           dispatch(
             restoreSessionThunk({
               requireBiometric: biometricEnabled,
               biometricPrompt: l10n.session.biometricPrompt,
+              allowOfflineAccess: false,
             }),
           )
         }

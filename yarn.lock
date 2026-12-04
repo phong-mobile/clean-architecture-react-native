@@ -1135,6 +1135,13 @@
   resolved "https://registry.yarnpkg.com/@expo/sudo-prompt/-/sudo-prompt-9.3.2.tgz#0fd2813402a42988e49145cab220e25bea74b308"
   integrity sha512-HHQigo3rQWKMDzYDLkubN5WQOYXJJE2eNqIQC2axC2iO3mHdwnIR7FgZVvHWtBwAdzBgAP0ECp8KqS8TiMKvgw==
 
+"@expo/ui@~58.1.0":
+  version "58.1.0"
+  resolved "https://registry.yarnpkg.com/@expo/ui/-/ui-58.1.0.tgz#61bb85edbaf3f08aff08894464d8d8f2e679c342"
+  integrity sha512-+HuRP3ZLMR0ThaZUeNzRca4+oxZ6Y4QN7sLWu2zFuGHcGZL27WsCkXAvtkUUSlW/BZTGj2EeA412NuTwFUyZcw==
+  dependencies:
+    sf-symbols-typescript "^2.1.0"
+
 "@expo/ws-tunnel@^2.0.1":
   version "2.1.1"
   resolved "https://registry.yarnpkg.com/@expo/ws-tunnel/-/ws-tunnel-2.1.1.tgz#6cbb3d4ec7b106d3b531ac34b8056abfc0d53bec"
@@ -3194,6 +3201,40 @@
   version "3.3.3"
   resolved "https://registry.yarnpkg.com/@tamagui/z-index-stack/-/z-index-stack-3.3.3.tgz#c3cf3a6c62f746ce590e2291896bc0281687f16c"
   integrity sha512-uJhrdvEe+d/aoB+vRYwTBZjDWT2+Wlx/d68fhL3a9ZrK4S8stUWpII3h8lZvFP7VeRKx/UvBbpsShUWWFLp8Pg==
+
+"@tanstack/query-core@5.108.4":
+  version "5.108.4"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-5.108.4.tgz#c1fcda6970a99b90b5a12598dd30e4f42bd0f440"
+  integrity sha512-2Ks5dlLWz4eXJrthOyG0qW3SLt3xx0RrQmAmN0rnmogiaaOYuWiAe6HAm9KE2b2v8nig+vraNz8fsfZ6fF6zFg==
+
+"@tanstack/query-persist-client-core@5.108.4":
+  version "5.108.4"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-persist-client-core/-/query-persist-client-core-5.108.4.tgz#4182dbbfa829da3a519cb001d40e0d6c8c85b52d"
+  integrity sha512-ZsATTbw5zRsbjobn2s24TA8v4WhPVz2X5X8d4F3ws+H3DmygPQx3JUOg4W8ym6RbLPd7JXgCzYTOaMlAbfcKXA==
+  dependencies:
+    "@tanstack/query-core" "5.108.4"
+
+"@tanstack/query-sync-storage-persister@^5.108.4":
+  version "5.108.4"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-sync-storage-persister/-/query-sync-storage-persister-5.108.4.tgz#72b17aac1f4c68a6d4e7055db884b59faf3be38d"
+  integrity sha512-b/48RavtCYUwoki8HzHwxD7G0vB6yea41pu8KL8uSYeFWxdfZKD7GOZaCTbd/Ksqhmc/bx42KvERJjtd4HIQAQ==
+  dependencies:
+    "@tanstack/query-core" "5.108.4"
+    "@tanstack/query-persist-client-core" "5.108.4"
+
+"@tanstack/react-query-persist-client@^5.108.4":
+  version "5.108.4"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-query-persist-client/-/react-query-persist-client-5.108.4.tgz#2bcde66a2b9f7c03003b49558f2071138db20711"
+  integrity sha512-q4C5sYcIH7JImZfL9fbhumwKFkHS51cEZWyGcuPTDPfwF74s3OQmoOzidkuu1ywmPr1EYqvrQiXPqyc0sh36cg==
+  dependencies:
+    "@tanstack/query-persist-client-core" "5.108.4"
+
+"@tanstack/react-query@^5.108.4":
+  version "5.108.4"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-query/-/react-query-5.108.4.tgz#345d86ef70f229cd47e725591ad3300dc134b10a"
+  integrity sha512-GlTa94kfEKTVsbzXe58rFA3GZ0ZE7N1aFtbZAfOS3XxMv8YNn4C+8rsz40LorHLazdm5PsqCroWaYAR+ZkMXMQ==
+  dependencies:
+    "@tanstack/query-core" "5.108.4"
 
 "@types/babel__core@^7.1.14", "@types/babel__core@^7.20.5":
   version "7.20.5"
@@ -8042,6 +8083,13 @@ react-native-mmkv@^4.3.2:
   resolved "https://registry.yarnpkg.com/react-native-mmkv/-/react-native-mmkv-4.3.2.tgz#522978d2330932c538cce36093040826870ccb49"
   integrity sha512-49OAyfkg0/TMWiWELZN6VuVQPZPhizwL4DTmp8b7B1md3dB/s3LH3mGfC3T+lp9W0y/rqxZMEnotLFTIbOAenQ==
 
+react-native-nitro-fetch@^1.11.0:
+  version "1.11.0"
+  resolved "https://registry.yarnpkg.com/react-native-nitro-fetch/-/react-native-nitro-fetch-1.11.0.tgz#9699e5f44c2a69185fd13382f6c91ce62a21f70d"
+  integrity sha512-zydBy/AT/jbgZN/l1Ae2jCiuL9adpP0aSk1Ewd2Hzh726P7vOjSir69IqFOl6ebOwCJqHdBlrtVGJZN2naxMew==
+  dependencies:
+    web-streams-polyfill "^4.2.0"
+
 react-native-nitro-modules@^0.37.2:
   version "0.37.2"
   resolved "https://registry.yarnpkg.com/react-native-nitro-modules/-/react-native-nitro-modules-0.37.2.tgz#fa224c44b2e63c6de2ac5db53361c0bed5b4e596"
@@ -9272,6 +9320,11 @@ wcwidth@^1.0.1:
   integrity sha512-XHPEwS0q6TaxcvG85+8EYkbiCux2XtWG2mkc47Ng2A77BQu9+DqIOJldST4HgPkuea7dvKSj5VgX3P1d4rW8Tg==
   dependencies:
     defaults "^1.0.3"
+
+web-streams-polyfill@^4.2.0:
+  version "4.5.1"
+  resolved "https://registry.yarnpkg.com/web-streams-polyfill/-/web-streams-polyfill-4.5.1.tgz#30db3e05432082c26427af6697c9545a841ca75f"
+  integrity sha512-pFmV/G8K9uKW3I3xx3vqpKYLBer7K1wZej5uU66zhtjzG1bfE6e+OHNxhmGb9UsXe+geX4/lndxJDgs7wbYO9g==
 
 webidl-conversions@^7.0.0:
   version "7.0.0"

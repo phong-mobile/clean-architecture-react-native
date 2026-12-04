@@ -25,8 +25,8 @@ export { AppButton, AppButtonVariant } from './AppButton';
 export type { AppButtonProps } from './AppButton';
 export { AppCheckbox } from './AppCheckbox';
 export type { AppCheckboxProps } from './AppCheckbox';
-export { AppInput } from './AppInput';
-export type { AppInputProps } from './AppInput';
+export { AppInput, AppInputPreset } from './AppInput';
+export type { AppInputProps, AppInputRef } from './AppInput';
 export { AppSearchBar } from './AppSearchBar';
 export type { AppSearchBarProps } from './AppSearchBar';
 export { AppSwitch } from './AppSwitch';
@@ -48,3 +48,26 @@ export { AppBottomSheet } from './AppBottomSheet';
 export type { AppBottomSheetProps } from './AppBottomSheet';
 export { ConfirmDialog } from './ConfirmDialog';
 export type { ConfirmDialogProps } from './ConfirmDialog';
+
+// Native Controls (@expo/ui — synced with Figma Design System)
+export { AppContextMenu, resolveContextMenuActions } from './AppContextMenu';
+export type {
+  AppContextMenuAction,
+  AppContextMenuProps,
+  AppContextMenuRef,
+} from './AppContextMenu';
+export {
+  AppDateTimePicker,
+  AppDateTimePickerDisplay,
+  AppDateTimePickerMode,
+  AppDateTimePickerPresentation,
+} from './AppDateTimePicker';
+export type { AppDateTimePickerProps } from './AppDateTimePicker';
+export { AppNativeHost } from './AppNativeHost';
+export type { AppNativeHostProps } from './AppNativeHost';
+export { AppPicker, AppPickerAppearance } from './AppPicker';
+export type { AppPickerOption, AppPickerProps } from './AppPicker';
+export { AppSegmentedControl } from './AppSegmentedControl';
+export type { AppSegmentedControlProps } from './AppSegmentedControl';
+export { AppSlider } from './AppSlider';
+export type { AppSliderProps } from './AppSlider';

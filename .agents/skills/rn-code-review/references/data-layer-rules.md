@@ -1,6 +1,6 @@
 # Data & Domain Layer: DTO (Zod), Mapper, Repository, Networking, Storage
 
-Tham chiếu: `src/core/network/httpClient.ts`, `src/core/network/apiError.ts`, `src/core/storage/tokenStorage.ts`, `src/core/storage/appStorage.ts`, `eslint.config.js`.
+Tham chiếu: `src/core/network/httpClient.ts`, `src/core/network/nitroClient.ts`, `src/core/network/apiError.ts`, `src/core/storage/tokenStorage.ts`, `src/core/storage/appStorage.ts`, `eslint.config.js`.
 
 ## Ranh giới Clean Architecture (bắt buộc)
 
@@ -8,7 +8,7 @@ Luồng dữ liệu chuẩn:
 `Screen / Hook → Redux Thunk → Domain UseCase → Data Repository (httpClient + Zod DTO + Mapper) → Domain Entity`
 
 - `🔴` `domain/` (`src/features/*/domain/` và `src/shared/domain/`): **TypeScript thuần**, cấm import React, React Native, Redux, Tamagui, Axios.
-- `🔴` `presentation/` không được gọi thẳng `httpClient`, `../data/*`, `tokenStorage`, hay `axios`.
+- `🔴` `presentation/` không được gọi thẳng `httpClient`, `nitroClient`, `../data/*`, `tokenStorage`, `axios` hay `react-native-nitro-fetch`.
 - `🔴` Không import sâu vào ruột feature khác (`@/features/<other>/data/*`, `@/features/<other>/presentation/*`). Chỉ import qua Public API `@/features/<other>` (`index.ts`).
 
 ## DTO (Zod), Mapper & Domain Entity
@@ -25,9 +25,9 @@ Luồng dữ liệu chuẩn:
 - **Ngày giờ:**
   - Parse/chuẩn hóa ISO date tại `*Mapper.ts` (chú ý múi giờ UTC vs local khi hiển thị), không rải `new Date(...)` và format tay trong UI. Format hiển thị gom vào `src/shared/utils/`.
 
-## Networking (`httpClient` + `AppError`)
+## Networking (`httpClient` + `nitroClient` + `AppError`)
 
-- Dùng chung `httpClient` từ `@/core/network/httpClient` (đã có gắn Bearer token, hàng đợi refresh token khi `401`, chuẩn hóa `AppError`). Không tự tạo instance `axios.create()` riêng trừ khi tích hợp 3rd-party khác base URL (cần giải thích rõ).
+- Dùng `httpClient` (Axios) cho REST API nghiệp vụ thường ngày và `nitroClient` (`react-native-nitro-fetch` — Cronet/URLSession) cho prefetch, streaming (`ReadableStream`), hoặc payload nặng/HTTP3. Cả 2 dùng chung `tokenStorage`, `Accept-Language`, `AppError` và single-flight 401 refresh lock (`refreshAccessToken`). Không gọi trần `axios.create()` hay `react-native-nitro-fetch` rải rác trong `features/`.
 - **Không dùng `.then()` / `.catch()`** — luôn dùng `async/await` + `try/catch`:
   - `🟠` `catch {}` rỗng hoặc catch rồi nuốt lỗi không log (`logger.error`) và không cập nhật error state.
   - Chuẩn hóa lỗi qua `normalizeApiError(error)` để lấy `AppErrorCode` và `i18nKey: LocaleKey`.

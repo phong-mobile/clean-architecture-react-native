@@ -1,26 +1,21 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import {
+  clearPrefetchCache,
+  clearTokenRefresh,
+  removeAllFromAutoprefetch,
+} from 'react-native-nitro-fetch';
 import { AppError, AppErrorCode } from '@/core/network/apiError';
+import { clearQueryCache } from '@/core/network/queryClient';
 import { biometric } from '@/core/native/biometric';
 import { tokenStorage } from '@/core/storage/tokenStorage';
+import {
+  SessionStatus,
+  type RestoreSessionPayload,
+  type SessionState,
+  type SessionVerifier,
+} from '@/types/store.types';
 
-export enum SessionStatus {
-  Checking = 'checking',
-  Authenticated = 'authenticated',
-  Unauthenticated = 'unauthenticated',
-  Locked = 'locked',
-  NetworkError = 'network_error',
-}
-
-export interface SessionState {
-  status: SessionStatus;
-  isRestoring: boolean;
-}
-
-/**
- * Optional hook for projects to plug their own session validation call (e.g. GET /auth/me).
- * Throw AppError(AppErrorCode.Unauthorized) if the session is revoked; throw network errors to preserve tokens.
- */
-export type SessionVerifier = () => Promise<void>;
+export { SessionStatus, type RestoreSessionPayload, type SessionState, type SessionVerifier };
 
 let sessionVerifier: SessionVerifier | null = null;
 
@@ -33,41 +28,61 @@ const initialState: SessionState = {
   isRestoring: false,
 };
 
-export const restoreSessionThunk = createAsyncThunk<
-  SessionStatus,
-  { requireBiometric: boolean; biometricPrompt: string }
->('session/restore', async ({ requireBiometric, biometricPrompt }) => {
-  const accessToken = await tokenStorage.getAccessToken();
-  const refreshToken = await tokenStorage.getRefreshToken();
+export const restoreSessionThunk = createAsyncThunk<SessionStatus, RestoreSessionPayload>(
+  'session/restore',
+  async ({ requireBiometric, biometricPrompt, allowOfflineAccess = true }, { dispatch }) => {
+    const accessToken = await tokenStorage.getAccessToken();
+    const refreshToken = await tokenStorage.getRefreshToken();
 
-  if (!accessToken && !refreshToken) {
-    return SessionStatus.Unauthenticated;
-  }
-
-  if (requireBiometric) {
-    const bio = await biometric.verify(biometricPrompt);
-    if (!bio.success) {
-      return SessionStatus.Locked;
+    if (!accessToken && !refreshToken) {
+      return SessionStatus.Unauthenticated;
     }
-  }
 
-  if (sessionVerifier) {
-    try {
-      await sessionVerifier();
-    } catch (error) {
-      if (error instanceof AppError && error.code === AppErrorCode.Unauthorized) {
-        await tokenStorage.clear();
-        return SessionStatus.Unauthenticated;
+    if (requireBiometric) {
+      const bio = await biometric.verify(biometricPrompt);
+      if (!bio.success) {
+        return SessionStatus.Locked;
       }
-      // Preserve tokens on network/server failure so users are not logged out while offline.
-      return SessionStatus.NetworkError;
     }
-  }
 
-  return SessionStatus.Authenticated;
-});
+    if (sessionVerifier) {
+      // Offline-first: enter app immediately to show MMKV cache, verify in background.
+      if (allowOfflineAccess) {
+        void sessionVerifier().catch(async (error: unknown) => {
+          if (error instanceof AppError && error.code === AppErrorCode.Unauthorized) {
+            await dispatch(clearSessionThunk());
+          }
+          // Preserve session & cached UI when offline or experiencing transient server errors.
+        });
+        return SessionStatus.Authenticated;
+      }
+
+      // Strict gate (Banking/Fintech): require server confirmation before entering MainNavigator.
+      try {
+        await sessionVerifier();
+      } catch (error) {
+        if (error instanceof AppError && error.code === AppErrorCode.Unauthorized) {
+          await dispatch(clearSessionThunk());
+          return SessionStatus.Unauthenticated;
+        }
+        // Preserve tokens on network/server failure so users are not logged out while offline.
+        return SessionStatus.NetworkError;
+      }
+    }
+
+    return SessionStatus.Authenticated;
+  },
+);
 
 export const clearSessionThunk = createAsyncThunk('session/clear', async () => {
+  try {
+    clearQueryCache();
+    clearPrefetchCache();
+    clearTokenRefresh('all');
+    await removeAllFromAutoprefetch();
+  } catch {
+    // Never block logout if cache/prefetch cleanup fails.
+  }
   await tokenStorage.clear();
 });
 

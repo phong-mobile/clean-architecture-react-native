@@ -2,13 +2,10 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { YStack } from 'tamagui';
 import { AppColors, useAppStyle } from '@/shared/theme';
+import { ToastType } from '@/types/ui.types';
 import { AppText } from './AppText';
 
-export enum ToastType {
-  Info = 'info',
-  Success = 'success',
-  Error = 'error',
-}
+export { ToastType };
 
 interface ToastState {
   message: string;

@@ -52,6 +52,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-secure-store',
     'expo-local-authentication',
+    'react-native-nitro-fetch',
     // Add custom config plugins from ./plugins here when needed
   ],
 });

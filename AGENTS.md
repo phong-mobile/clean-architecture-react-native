@@ -29,13 +29,16 @@ Always run `make check` (`yarn typecheck && yarn lint && yarn test`) before decl
 - **Navigation:** Uses **React Navigation** (`@react-navigation/native`, `@react-navigation/native-stack`, `@react-navigation/bottom-tabs`) in `src/navigation/` (`index.ts`, `RootNavigator.tsx`, `config/{routes,types,linking,navigationRef}.ts`, `navigators/{AuthNavigator,MainNavigator}.tsx`, `screens/`). Do **not** introduce Expo Router unless explicitly migrating navigation.
 - **App Entry:** `src/app/` holds app-shell wiring (`App.tsx`, `AppProviders.tsx`, `useAppBootstrap.ts`, `useAutoLockOnResume.ts`).
 - **Clean Architecture Boundaries (enforced by `eslint.config.js`):**
-  - `src/features/<name>/domain/` & `src/shared/domain/` are pure TypeScript (no React, React Native, Redux, Tamagui, Axios).
-  - `src/features/<name>/presentation/` calls Domain UseCases — never `httpClient`, `../data/*`, or `tokenStorage` directly.
+  - `src/features/<name>/domain/` & `src/shared/domain/` are pure TypeScript (no React, React Native, Redux, TanStack Query, Tamagui, `@expo/ui`, Axios, Nitro Fetch).
+  - `src/features/<name>/presentation/` calls Domain UseCases (typically via TanStack Query hooks) — never `httpClient`, `nitroClient`, `../data/*`, `tokenStorage`, `tamagui`, or `@expo/ui` directly.
   - Cross-feature imports must go through `src/features/<name>/index.ts` (never deep internal paths).
-- **State & Storage:** Redux Toolkit + `redux-persist` (MMKV persists `settings` only). Auth tokens live exclusively in `tokenStorage` (`expo-secure-store`). Never clear tokens on network errors.
+- **State, Cache & Storage:** **TanStack Query** (`src/core/network/queryClient.ts`) handles all Server State with isolated MMKV `query-cache` persistence (cleared on logout); **Redux Toolkit** handles global Client State (`session`, `settings` persisted in MMKV `app-storage`). Auth tokens live exclusively in `tokenStorage` (`expo-secure-store`). Never clear tokens on network errors.
+- **Centralized Types & Enums:** Shared enums, interfaces, and types live in `src/types/` (`env`, `i18n`, `store`, `network`, `native`, `navigation`, `theme`, `ui`, exported via `@/types`), keeping slices, network clients, and wrappers focused on logic.
+- **Full Library & Module Map:** See `docs/PROJECT_GUIDE.md`.
 - **Design System & i18n:**
-  - Tamagui primitives live inside `src/shared/ui/`; feature screens compose `@/shared/ui` + `StyleSheet` + `useFigma()` / `useAppStyle().copyWith(...)` + `AppColors`.
-  - i18n is Zero-codegen TypeScript derived from `src/core/i18n/locales/vi.json` & `en.json` (compile-time parity enforced). Use `<AppText tx="..." />`, `<AppButton tx="..." />`, `useL10n()`, or `appL10n`.
+  - Both **Tamagui** (custom brand UI) and **`@expo/ui`** (native SwiftUI / Jetpack Compose controls: `AppNativeHost`, `AppDateTimePicker`, `AppSlider`, `AppSegmentedControl`, `AppContextMenu`, `AppPicker`) are encapsulated inside `src/shared/ui/` and share the single Figma Design System source of truth via `useFigma()`, `useExpoUITheme()`, `useResolvedThemeMode()`, `useAppStyle().copyWith(...)`, and `AppColors`.
+  - Feature screens compose `@/shared/ui` + `StyleSheet` + `useFigma()` / `useAppStyle().copyWith(...)` + `AppColors`.
+  - i18n is Zero-codegen TypeScript derived from `src/core/i18n/locales/vi.json` & `en.json` (compile-time parity enforced, `LocaleKey` is a branded nominal type rejecting raw string literals). Use `<AppText tx={LocaleKeys.*} />`, `<AppButton tx={LocaleKeys.*} />`, `useL10n()`, or `appL10n`.
 - **Agent Skills:** See `.agents/README.md` (`rn-code-review`, `rn-asset-optimization`).
 
 ## Building with EAS

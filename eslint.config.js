@@ -20,8 +20,12 @@ module.exports = defineConfig([
                 'react-native',
                 'react-redux',
                 '@reduxjs/*',
+                '@tanstack/*',
                 'tamagui',
+                '@expo/ui',
+                '@expo/ui/*',
                 'axios',
+                'react-native-nitro-fetch',
                 '../presentation/*',
                 '@/navigation',
                 '@/navigation/*',
@@ -46,12 +50,19 @@ module.exports = defineConfig([
             {
               group: [
                 'axios',
+                'react-native-nitro-fetch',
                 '../data/*',
                 '@/core/network/httpClient',
+                '@/core/network/nitroClient',
                 '@/core/storage/tokenStorage',
               ],
               message:
                 'Presentation layer must call Domain UseCases instead of Data/HTTP/TokenStorage directly.',
+            },
+            {
+              group: ['tamagui', '@expo/ui', '@expo/ui/*'],
+              message:
+                'Use Design-System-synced wrappers from `@/shared/ui` instead of importing Tamagui or `@expo/ui` directly in feature screens.',
             },
             {
               group: ['@/features/*/*'],
