@@ -1,10 +1,7 @@
 import { z } from 'zod';
+import { AppEnv } from '@/types/env.types';
 
-export enum AppEnv {
-  Development = 'development',
-  Staging = 'staging',
-  Production = 'production',
-}
+export { AppEnv };
 
 const envSchema = z.object({
   APP_ENV: z.enum(AppEnv).default(AppEnv.Development),

@@ -1,14 +1,7 @@
 import * as LocalAuthentication from 'expo-local-authentication';
+import { BiometricFailureReason, type BiometricResult } from '@/types/native.types';
 
-export enum BiometricFailureReason {
-  Unavailable = 'unavailable',
-  NotEnrolled = 'not_enrolled',
-  Cancelled = 'cancelled',
-  Failed = 'failed',
-}
-
-export type BiometricResult =
-  { success: true } | { success: false; reason: BiometricFailureReason };
+export { BiometricFailureReason, type BiometricResult };
 
 /**
  * Native adapter for FaceID / TouchID / Android Biometrics.

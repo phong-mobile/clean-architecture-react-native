@@ -1,12 +1,9 @@
 import React from 'react';
 import { Button, Spinner } from 'tamagui';
 import { useAppTranslation, type LocaleKey, type TranslateParams } from '@/core/i18n';
+import { AppButtonVariant } from '@/types/ui.types';
 
-export enum AppButtonVariant {
-  Primary = 'primary',
-  Outline = 'outline',
-  Danger = 'danger',
-}
+export { AppButtonVariant };
 
 export interface AppButtonProps {
   variant?: AppButtonVariant;

@@ -2,11 +2,12 @@
 
 Tham chiếu: `src/store/store.ts`, `src/store/sessionSlice.ts`, `src/store/settingsSlice.ts`, `src/navigation/RootNavigator.tsx`, `src/navigation/config/routes.ts`, `src/navigation/config/types.ts`, `src/navigation/config/linking.ts`.
 
-## Redux Toolkit (Slice, Thunk, Selector)
+## Server State (TanStack Query) vs Client State (Redux Toolkit)
 
-- **State đặt đúng chỗ:**
-  - State cục bộ 1 màn hình/component (modal mở/đóng, input đang gõ, tab đang chọn, expand/collapse) → `useState` / `useReducer`, **không** đẩy lên Redux store.
-  - State chia sẻ giữa nhiều màn hình hoặc gắn với async flow của feature → `<feature>Slice.ts` + `<feature>Thunks.ts` (nhớ đăng ký reducer trong `src/store/store.ts`).
+- **Server State (mọi dữ liệu từ API)** → dùng **TanStack Query** (`useQuery` / `useInfiniteQuery` / `useMutation`) trong `presentation/hooks/use<Feature>Query.ts`, gọi qua Domain UseCase kèm `signal`. Không copy dữ liệu API đã có trong TanStack Query sang Redux slice.
+- **Client State cục bộ 1 màn hình** (modal, input, tab) → `useState` / `useReducer`.
+- **Client State toàn cục** (`session`, `settings`, giỏ hàng cục bộ...) → **Redux Toolkit** (`src/store/`).
+- `🔴` Khi đăng xuất (`clearSessionThunk`), bắt buộc xóa sạch cả `clearQueryCache()` (RAM + MMKV `query-cache`) lẫn `tokenStorage` và native prefetch, nhưng **không** xóa `appStorage` (settings).
 - **Thunk chỉ gọi Domain UseCase**, không gọi trực tiếp `httpClient` / Repository (trừ core store như `sessionSlice`).
 - **Trạng thái dùng `enum` thay vì nhiều cờ boolean mâu thuẫn** (`isLoading`, `isError`, `isSuccess`, `isEmpty` tách rời dễ lệch nhau → ưu tiên `enum LoadStatus { Idle, Loading, Success, Failure }`).
 - **Không lưu state dẫn xuất (derived state) trong Redux:** tính trực tiếp bằng selector hoặc `useMemo` thay vì tự đồng bộ bằng tay.

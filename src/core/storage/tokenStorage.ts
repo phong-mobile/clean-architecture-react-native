@@ -1,4 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
+import type { AuthTokens } from '@/types/network.types';
 
 const ACCESS_TOKEN_KEY = 'auth.access_token';
 const REFRESH_TOKEN_KEY = 'auth.refresh_token';
@@ -16,7 +17,7 @@ export const tokenStorage = {
     return SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
   },
 
-  async setTokens(tokens: { accessToken: string; refreshToken?: string }): Promise<void> {
+  async setTokens(tokens: AuthTokens): Promise<void> {
     await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken);
     if (tokens.refreshToken) {
       await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);

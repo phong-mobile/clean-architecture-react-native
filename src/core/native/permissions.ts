@@ -1,16 +1,7 @@
 import { Linking } from 'react-native';
+import { PermissionStatus, type PermissionAdapter } from '@/types/native.types';
 
-export enum PermissionStatus {
-  Granted = 'granted',
-  Denied = 'denied',
-  Blocked = 'blocked',
-  Unavailable = 'unavailable',
-}
-
-export interface PermissionAdapter {
-  check(): Promise<PermissionStatus>;
-  request(): Promise<PermissionStatus>;
-}
+export { PermissionStatus, type PermissionAdapter };
 
 /**
  * Unified native permission helper.

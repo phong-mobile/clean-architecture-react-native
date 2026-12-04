@@ -1,14 +1,9 @@
 import { create as createAxios, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { env } from '@/core/config/env';
-import { AppLanguage, i18n } from '@/core/i18n';
+import { AppLanguage, i18n, LocaleKeys } from '@/core/i18n';
 import { tokenStorage } from '@/core/storage/tokenStorage';
-import { AppErrorCode, normalizeApiError } from './apiError';
-
-type RefreshTokenHandler = (
-  refreshToken: string,
-) => Promise<{ accessToken: string; refreshToken?: string }>;
-
-type UnauthorizedHandler = () => void;
+import type { RefreshTokenHandler, UnauthorizedHandler } from '@/types/network.types';
+import { AppError, AppErrorCode, normalizeApiError } from './apiError';
 
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
@@ -66,51 +61,64 @@ function flushQueue(error: unknown, newToken: string | null) {
   failedQueue = [];
 }
 
+/**
+ * Single-flight 401 token refresh shared across Axios (`httpClient`) and Nitro Fetch (`nitroClient`).
+ * Preserves tokens on network/server failure; clears tokens and invokes `onUnauthorized` only on 401/403.
+ */
+export async function refreshAccessToken(triggerError?: unknown): Promise<string> {
+  if (isRefreshing) {
+    return new Promise((resolve, reject) => {
+      failedQueue.push({ resolve, reject });
+    });
+  }
+
+  isRefreshing = true;
+
+  try {
+    const storedRefreshToken = await tokenStorage.getRefreshToken();
+    if (!storedRefreshToken || !refreshTokenHandler) {
+      throw (
+        triggerError ??
+        new AppError({
+          code: AppErrorCode.Unauthorized,
+          status: 401,
+          i18nKey: LocaleKeys.common.errors.unauthorized,
+        })
+      );
+    }
+
+    const nextTokens = await refreshTokenHandler(storedRefreshToken);
+    await tokenStorage.setTokens(nextTokens);
+    flushQueue(null, nextTokens.accessToken);
+    return nextTokens.accessToken;
+  } catch (refreshError) {
+    const normalized = normalizeApiError(refreshError);
+    flushQueue(normalized, null);
+
+    // Preserve tokens on network/server failure; only revoke session on auth rejection (401/403).
+    if (normalized.code === AppErrorCode.Unauthorized || normalized.status === 403) {
+      await tokenStorage.clear();
+      onUnauthorized?.();
+    }
+    throw normalized;
+  } finally {
+    isRefreshing = false;
+  }
+}
+
 httpClient.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const originalRequest = error.config as RetryableRequestConfig | undefined;
 
     if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
-      if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          failedQueue.push({
-            resolve: (token: string) => {
-              originalRequest.headers.Authorization = `Bearer ${token}`;
-              resolve(httpClient(originalRequest));
-            },
-            reject,
-          });
-        });
-      }
-
       originalRequest._retry = true;
-      isRefreshing = true;
-
       try {
-        const storedRefreshToken = await tokenStorage.getRefreshToken();
-        if (!storedRefreshToken || !refreshTokenHandler) {
-          throw error;
-        }
-
-        const nextTokens = await refreshTokenHandler(storedRefreshToken);
-        await tokenStorage.setTokens(nextTokens);
-        flushQueue(null, nextTokens.accessToken);
-
-        originalRequest.headers.Authorization = `Bearer ${nextTokens.accessToken}`;
+        const newToken = await refreshAccessToken(error);
+        originalRequest.headers.Authorization = `Bearer ${newToken}`;
         return httpClient(originalRequest);
       } catch (refreshError) {
-        const normalized = normalizeApiError(refreshError);
-        flushQueue(normalized, null);
-
-        // Preserve tokens on network/server failure; only revoke session on auth rejection (401/403).
-        if (normalized.code === AppErrorCode.Unauthorized || normalized.status === 403) {
-          await tokenStorage.clear();
-          onUnauthorized?.();
-        }
-        return Promise.reject(normalized);
-      } finally {
-        isRefreshing = false;
+        return Promise.reject(normalizeApiError(refreshError));
       }
     }
 

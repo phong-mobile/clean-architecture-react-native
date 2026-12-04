@@ -1,4 +1,5 @@
 import React from 'react';
+import { LocaleKeys } from '@/core/i18n';
 import { useAppStyle } from '@/shared/theme';
 import { AppText } from '@/shared/ui/AppText';
 import { ScreenWrapper } from '@/shared/ui/ScreenWrapper';
@@ -11,9 +12,13 @@ export function AuthPlaceholderScreen() {
 
   return (
     <ScreenWrapper centered>
-      <AppText tx="placeholders.authTitle" style={style.headlineSmall.bold} align="center" />
       <AppText
-        tx="placeholders.authSubtitle"
+        tx={LocaleKeys.placeholders.authTitle}
+        style={style.headlineSmall.bold}
+        align="center"
+      />
+      <AppText
+        tx={LocaleKeys.placeholders.authSubtitle}
         style={style.bodyMedium.regular.textSecondary}
         align="center"
       />
@@ -26,9 +31,13 @@ export function MainPlaceholderScreen() {
 
   return (
     <ScreenWrapper centered>
-      <AppText tx="placeholders.mainTitle" style={style.headlineSmall.bold} align="center" />
       <AppText
-        tx="placeholders.mainSubtitle"
+        tx={LocaleKeys.placeholders.mainTitle}
+        style={style.headlineSmall.bold}
+        align="center"
+      />
+      <AppText
+        tx={LocaleKeys.placeholders.mainSubtitle}
         style={style.bodyMedium.regular.textSecondary}
         align="center"
       />

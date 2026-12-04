@@ -1,16 +1,17 @@
 import i18n, { changeLanguage, t as translateKey, use as registerI18nPlugin } from 'i18next';
 import { useMemo } from 'react';
 import { initReactI18next, useTranslation } from 'react-i18next';
-import { createL10n, type AppL10n, type LocaleKey } from './localeKeys';
+import {
+  AppLanguage,
+  type AppL10n,
+  type LocaleKey,
+  type TranslateParams,
+} from '@/types/i18n.types';
+import { createL10n } from './localeKeys';
 import en from './locales/en.json';
 import vi from './locales/vi.json';
 
-export enum AppLanguage {
-  Vi = 'vi',
-  En = 'en',
-}
-
-export type TranslateParams = Record<string, string | number>;
+export { AppLanguage, type TranslateParams };
 
 export const resources = {
   [AppLanguage.Vi]: { translation: vi },
@@ -48,7 +49,8 @@ export async function changeAppLanguage(language: AppLanguage): Promise<void> {
  * Type-safe translate helper for non-component files (bootstrap, ErrorBoundary, etc.).
  */
 export function translate(key: LocaleKey, params?: TranslateParams): string {
-  return params ? translateKey(key, params) : translateKey(key);
+  const rawKey: string = key;
+  return params ? translateKey(rawKey, params) : translateKey(rawKey);
 }
 
 /**
@@ -63,7 +65,10 @@ export function useAppTranslation() {
   const { t, i18n: instance } = useTranslation();
 
   const translateScoped = useMemo(
-    () => (key: LocaleKey, params?: TranslateParams) => (params ? t(key, params) : t(key)),
+    () => (key: LocaleKey, params?: TranslateParams) => {
+      const rawKey: string = key;
+      return params ? t(rawKey, params) : t(rawKey);
+    },
     [t],
   );
 

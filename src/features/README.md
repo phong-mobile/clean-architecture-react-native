@@ -21,12 +21,13 @@ src/features/<feature-name>/
 │   ├── <Entity>.ts              # Pure TypeScript domain entity
 │   └── <action>UseCase.ts       # Business rules & orchestration (NO React/Axios/Redux)
 └── presentation/
-    ├── state/
-    │   ├── <feature>Slice.ts    # Redux Toolkit slice (register in src/store/store.ts)
-    │   └── <feature>Thunks.ts   # Async thunks calling UseCases ONLY
+    ├── hooks/
+    │   └── use<Feature>Query.ts # TanStack Query hook gọi UseCase (server state)
     └── screens/
         └── <Feature>Screen.tsx  # Uses @/shared/ui, @/shared/theme, @/core/i18n
 ```
+
+> Chỉ thêm thư mục `presentation/state/` (Redux slice) khi feature có **client state** phức tạp cần chia sẻ nhiều màn hình; mọi dữ liệu từ API ưu tiên dùng TanStack Query (`useQuery` / `useMutation`).
 
 ---
 
@@ -98,12 +99,12 @@ const l10n = useL10n();
 
 <View style={styles.card}>
   <AppText
-    tx="session.lockedTitle"
+    tx={LocaleKeys.session.lockedTitle}
     style={figma.style.bodyMedium.regular.copyWith({
       color: isSelected ? AppColors.primary : figma.colors.textPrimary,
     })}
   />
-  <AppButton tx="common.confirm" onPress={() => handleSubmit(l10n.common.confirm)} />
+  <AppButton tx={LocaleKeys.common.confirm} onPress={() => handleSubmit(l10n.common.confirm)} />
 </View>;
 ```
 

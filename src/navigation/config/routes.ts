@@ -1,7 +1,1 @@
-export enum AuthRoute {
-  Placeholder = 'AuthPlaceholder',
-}
-
-export enum MainRoute {
-  Placeholder = 'MainPlaceholder',
-}
+export { AuthRoute, MainRoute } from '@/types/navigation.types';

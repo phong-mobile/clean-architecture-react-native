@@ -1,17 +1,8 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { AppLanguage } from '@/core/i18n';
+import { AppLanguage } from '@/types/i18n.types';
+import { ThemeMode, type SettingsState } from '@/types/store.types';
 
-export enum ThemeMode {
-  System = 'system',
-  Light = 'light',
-  Dark = 'dark',
-}
-
-export interface SettingsState {
-  themeMode: ThemeMode;
-  language: AppLanguage;
-  biometricLockEnabled: boolean;
-}
+export { ThemeMode, type SettingsState };
 
 const initialState: SettingsState = {
   themeMode: ThemeMode.System,
